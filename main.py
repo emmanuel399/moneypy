@@ -18,6 +18,22 @@ def registrar_ingreso(movimientos):
     else:
         print("el dato o el importe no puede ser un valor negativo")
 
+def registrar_gasto(movimientos):
+    descripcion = input("Ingrese la descripción del gasto: ")
+    monto = int(input("Ingrese el monto deseado: "))
+    if monto <=0:
+        print("entrada no valida")
+        return
+    diccionario={
+        "descripcion" : descripcion,
+        "tipo" : "gasto",
+        "importe" : monto
+
+    }    
+    movimientos.append(diccionario)
+
+#Chatgpt indica que hay que refactorizar el codigo para evitar duplicados, no se hacerlo
+
 def menu(movimientos):
     
     entrada= 0
@@ -28,7 +44,8 @@ def menu(movimientos):
             registrar_ingreso(movimientos)
             print(movimientos)
         elif entrada == 2:
-            print("registrar")
+            registrar_gasto(movimientos)
+            print(movimientos)
         elif entrada == 3:
             print("mostrar")
         elif entrada == 4:
@@ -37,6 +54,7 @@ def menu(movimientos):
             print("salir")
         else:
             print("Opcion invalida")
+    
 
 def main():
     movimientos=[]
