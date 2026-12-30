@@ -20,7 +20,15 @@ def registrar_movimiento(movimientos,tipo):
     }    
     movimientos.append(diccionario)
 
-
+def mostrar_movimientos(movimientos):
+    if len(movimientos) > (0):
+        for e in movimientos:
+            print("descripcion: ", e["descripcion"])
+            print("tipo: ", e["tipo"])
+            print("importe: ", e["importe"])
+            print()
+    else:
+        print("Lista vacia")
 def menu(movimientos):
     
     entrada= 0
@@ -29,19 +37,19 @@ def menu(movimientos):
         entrada=int(input("Ingrese una opcion: "))
         if entrada == 1:
             registrar_movimiento(movimientos, "ingreso")
-            print(movimientos)
+            
         elif entrada == 2:
             registrar_movimiento(movimientos, "gasto")
-            print(movimientos)
         elif entrada == 3:
-            print("mostrar")
+            mostrar_movimientos(movimientos)
         elif entrada == 4:
             print("consultar")
         elif entrada == 5:
             print("salir")
         else:
             print("Opcion invalida")
-    
+
+
 
 def main():
     movimientos=[]
