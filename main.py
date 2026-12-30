@@ -5,34 +5,21 @@ def mostrar_opciones_menu():
     print("4) Consultar balance")
     print("5) Salir")
 
-def registrar_ingreso(movimientos):
-    entrada_descripcion=input("Ingrese la descripcion del ingreso: ")
-    entrada_importe=int(input("Ingrese el importe: "))
-    if entrada_importe >0:
-        movimiento = {
-        "descripcion": entrada_descripcion,
-        "tipo": "ingreso",
-        "importe": entrada_importe,
-        }
-        movimientos.append(movimiento)
-    else:
-        print("el dato o el importe no puede ser un valor negativo")
 
-def registrar_gasto(movimientos):
-    descripcion = input("Ingrese la descripción del gasto: ")
-    monto = int(input("Ingrese el monto deseado: "))
+def registrar_movimiento(movimientos,tipo):
+    descripcion = input("Ingrese la descripción del movimiento: ")
+    monto = int(input("Ingrese el importe: "))
     if monto <=0:
         print("entrada no valida")
         return
     diccionario={
         "descripcion" : descripcion,
-        "tipo" : "gasto",
+        "tipo" : tipo,
         "importe" : monto
 
     }    
     movimientos.append(diccionario)
 
-#Chatgpt indica que hay que refactorizar el codigo para evitar duplicados, no se hacerlo
 
 def menu(movimientos):
     
@@ -41,10 +28,10 @@ def menu(movimientos):
         mostrar_opciones_menu()
         entrada=int(input("Ingrese una opcion: "))
         if entrada == 1:
-            registrar_ingreso(movimientos)
+            registrar_movimiento(movimientos, "ingreso")
             print(movimientos)
         elif entrada == 2:
-            registrar_gasto(movimientos)
+            registrar_movimiento(movimientos, "gasto")
             print(movimientos)
         elif entrada == 3:
             print("mostrar")
